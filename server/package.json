@@ -1,0 +1,22 @@
+{
+  "name": "dental-autopilot-server",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Voice transcription and AI clinical note writing for the Dental autopilot demo",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "create-user": "node admin.js",
+    "test": "node --test test/*.test.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "better-sqlite3": "^12.11.1",
+    "dotenv": "^16.4.7",
+    "express": "^5.1.0",
+    "multer": "^2.0.2"
+  }
+}

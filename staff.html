@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Staff portal · Bright Dental</title>
+  <link rel="stylesheet" href="/staff-assets/staff.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/staff" aria-label="Bright Dental staff portal"><span class="brand-mark">BD</span><span><strong>Bright Dental</strong><small>Staff portal</small></span></a>
+    <div class="top-actions" id="staffActions" hidden><span id="staffIdentity"></span><button class="button button-quiet" id="signOut">Sign out</button></div>
+  </header>
+  <main class="shell">
+    <section class="notice"><strong>Clinic workspace</strong><span>Staff-only portal. Patient information is private and access is recorded.</span></section>
+    <section class="auth-card" id="authCard" hidden>
+      <p class="eyebrow">Bright Dental Studio</p>
+      <h1>Staff sign in</h1>
+      <p class="muted" id="setupMessage">Use your staff account to access the practice workspace.</p>
+      <div class="setup-help" id="setupHelp" hidden>
+        <p>No administrator account is set up yet. Create the first one from the server terminal:</p>
+        <code>npm run create-user -- admin@example.com "Practice Admin"</code>
+        <p>Additional staff accounts are created by an administrator on the server.</p>
+      </div>
+      <form id="loginForm" class="form">
+        <label>Email address<input name="email" type="email" autocomplete="username" required maxlength="254"></label>
+        <label>Password<input name="password" type="password" autocomplete="current-password" required maxlength="256"></label>
+        <button class="button button-primary" type="submit">Sign in</button>
+        <p class="form-error" id="loginError" role="alert"></p>
+      </form>
+    </section>
+
+    <section id="workspace" hidden>
+      <div class="page-head">
+        <div><p class="eyebrow" id="todayLabel"></p><h1 id="greeting">Practice workspace</h1><p class="muted">Manage today’s schedule and the patient directory.</p></div>
+        <button class="button button-primary" id="showAppointmentForm">+ New appointment</button>
+      </div>
+      <nav class="tabs" aria-label="Workspace sections">
+        <button class="tab active" data-tab="schedule">Schedule</button>
+        <button class="tab" data-tab="patients">Patients</button>
+        <button class="tab" data-tab="audit" id="auditTab" hidden>Audit log</button>
+      </nav>
+      <div class="message" id="workspaceMessage" role="status"></div>
+      <section id="scheduleView" class="view">
+        <div class="toolbar">
+          <label class="date-control">Day<input type="date" id="scheduleDate"></label>
+          <button class="button button-secondary" id="refreshSchedule">Refresh</button>
+        </div>
+        <div class="panel">
+          <div class="panel-head"><div><h2>Appointments</h2><p class="muted">Times display in your device’s local time zone.</p></div><span class="count" id="appointmentCount">0</span></div>
+          <div class="table-wrap"><table><thead><tr><th>Time</th><th>Patient</th><th>Service</th><th>Dentist</th><th>Status</th><th>Actions</th></tr></thead><tbody id="appointmentRows"></tbody></table></div>
+          <div class="empty" id="scheduleEmpty" hidden>No appointments for this day.</div>
+        </div>
+        <form class="panel form appointment-form" id="appointmentForm" hidden>
+          <div class="panel-head"><div><h2>New appointment</h2><p class="muted">Conflicting appointments for the same dentist are rejected.</p></div><button class="button button-quiet" type="button" data-close-form>Close</button></div>
+          <div class="form-grid">
+            <label>Patient<select name="patient_id" id="appointmentPatient" required></select></label>
+            <label>Service<select name="service" id="appointmentService" required>
+              <option value="Check-up" data-duration="30">Check-up · 30 min</option>
+              <option value="Scale and polish" data-duration="45">Scale and polish · 45 min</option>
+              <option value="Braces consultation" data-duration="45">Braces consultation · 45 min</option>
+              <option value="Whitening session" data-duration="60">Whitening session · 60 min</option>
+              <option value="Emergency visit" data-duration="30">Emergency visit · 30 min</option>
+              <option value="Other" data-duration="30">Other · 30 min</option>
+            </select></label>
+            <label>Date<input name="date" id="appointmentDate" type="date" required></label>
+            <label>Start time<input name="time" type="time" required step="300"></label>
+            <label>Dentist<input name="dentist" required maxlength="120" value="Dr Mokoena"></label>
+            <label>Duration (minutes)<input name="duration_minutes" id="appointmentDuration" type="number" min="10" max="240" step="5" value="30" required></label>
+          </div>
+          <label>Notes<textarea name="notes" rows="2" maxlength="1000" placeholder="Optional. Keep clinical details in the patient record."></textarea></label>
+          <div class="form-actions"><button class="button button-primary" type="submit">Save appointment</button></div>
+        </form>
+      </section>
+      <section id="patientsView" class="view" hidden>
+        <form class="panel form" id="patientForm">
+          <div class="panel-head"><div><h2>Add patient</h2><p class="muted">Only collect information needed for care and contact.</p></div></div>
+          <div class="form-grid">
+            <label>First name<input name="first_name" required maxlength="100" autocomplete="given-name"></label>
+            <label>Surname<input name="surname" required maxlength="100" autocomplete="family-name"></label>
+            <label>Phone<input name="phone" type="tel" required maxlength="40" autocomplete="tel"></label>
+            <label>Email<input name="email" type="email" maxlength="254" autocomplete="email"></label>
+          </div>
+          <div class="form-actions"><button class="button button-primary" type="submit">Add patient</button></div>
+        </form>
+        <div class="panel">
+          <div class="panel-head"><div><h2>Patient directory</h2><p class="muted">Directory access is recorded in the audit log.</p></div><span class="count" id="patientCount">0</span></div>
+          <div class="table-wrap"><table><thead><tr><th>Name</th><th>Phone</th><th>Email</th><th>Added</th></tr></thead><tbody id="patientRows"></tbody></table></div>
+          <div class="empty" id="patientsEmpty" hidden>No patient records yet.</div>
+        </div>
+      </section>
+      <section id="auditView" class="view" hidden>
+        <div class="panel"><div class="panel-head"><div><h2>Recent staff activity</h2><p class="muted">Administrative audit events; patient field contents are not included.</p></div><button class="button button-secondary" id="refreshAudit">Refresh</button></div>
+          <div class="table-wrap"><table><thead><tr><th>Time</th><th>Staff</th><th>Action</th><th>Record type</th><th>Record ID</th></tr></thead><tbody id="auditRows"></tbody></table></div>
+        </div>
+      </section>
+    </section>
+    <footer>Prototype workspace · keep sample data only until approved secure hosting, encrypted storage, clinical governance, and clinic-specific policies are in place.</footer>
+  </main>
+  <script src="/staff-assets/staff.js" defer></script>
+</body>
+</html>

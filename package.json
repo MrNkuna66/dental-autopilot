@@ -1,0 +1,11 @@
+{
+  "name": "dental-autopilot-demo",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "start": "npm --prefix server start",
+    "install:server": "npm install --prefix server",
+    "create-user": "node server/admin.js",
+    "test": "node --test server/test/*.test.js"
+  }
+}

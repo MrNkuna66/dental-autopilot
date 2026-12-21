@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Dental autopilot demo</title>
+<meta name="claude:search" content="Interactive demo of an AI WhatsApp booking and paperless check-in system for a dental practice. The scene picker is an upper dental arch where each tooth is one scene: lead, booking, reminder, cancellation refill, iPad check-in, chairside alerts, follow-up, missed-call text-back, medical aid estimates, lab cases, marketing attribution, AI voice notes, and a calendar with a patient booking page. At check-in the patient completes and signs a full patient file that is stored and can be printed. A patient phone, a reception tablet and a practice dashboard update together, using sample data.">
+<meta name="description" content="Interactive demo of an AI WhatsApp booking, paperless check-in and practice dashboard system for dental practices.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Urbanist:wght@600;700;800&family=Figtree:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-in">
+    <div class="topline">
+      <div class="brand">
+        <div class="logo" aria-hidden="true">
+          <svg viewBox="0 0 40 40"><path d="M11 6c4-2 6 1 9 1s5-3 9-1c5 3 5 10 3 15-1 3-2 6-2 10 0 3-1 5-3 5-3 0-3-8-7-8s-4 8-7 8c-2 0-3-2-3-5 0-4-1-7-2-10C6 16 6 9 11 6z" fill="currentColor"/></svg>
+        </div>
+        <div>
+          <p class="kicker">Bright Dental Studio · sample practice</p>
+          <h1>Dental autopilot</h1>
+        </div>
+      </div>
+      <div class="ctrl">
+        <a class="btn" href="/staff">Staff portal</a>
+        <button class="btn" id="back">Back</button>
+        <button class="btn" id="play">Play</button>
+        <button class="btn primary" id="next">Next scene</button>
+      </div>
+    </div>
+
+    <div class="arch">
+      <div id="teeth" role="group" aria-label="Scenes, one per tooth"></div>
+      <div class="arch-cap" aria-live="polite">
+        <p class="kicker" id="cEye"></p>
+        <h2 id="cTitle"></h2>
+      </div>
+    </div>
+    <p class="cap-txt" id="cTxt"></p>
+    <p class="turn" id="turn">Your turn: complete and sign the patient file on the reception iPad below. Play pauses here until you sign.</p>
+  </div>
+</header>
+
+<main class="stage wrap">
+  <section class="phone-col" aria-label="Patient WhatsApp">
+    <p class="devlabel" id="phoneWho"></p>
+    <div class="phone">
+      <div class="ph-head">
+        <div class="avatar">BD</div>
+        <div><b>Bright Dental Studio</b><span>Business account · automated assistant</span></div>
+      </div>
+      <div class="chat" id="chat"></div>
+      <div class="ph-in">Type a message</div>
+    </div>
+  </section>
+
+  <section class="right-col" aria-label="Practice screens">
+    <div class="viewsw" id="viewsw" role="group" aria-label="Choose a screen">
+      <button data-view="dash" aria-pressed="true">Practice dashboard</button>
+      <button data-view="ipad" aria-pressed="false">Reception iPad</button>
+      <button data-view="book" aria-pressed="false">Patient booking page</button>
+    </div>
+    <div id="ipadWrap" hidden><div class="ipad" id="ipad"></div></div>
+    <div id="bookWrap" hidden>
+      <div class="browser">
+        <div class="br-bar"><span class="br-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="br-url">brightdental.example/book</span></div>
+        <div class="bookpage" id="book"></div>
+      </div>
+    </div>
+    <div class="dash" id="dashWrap">
+      <div class="d-head">
+        <h3 id="dTitle">Thursday 17 December</h3>
+        <div class="tabs" id="tabs"></div>
+      </div>
+      <div class="d-body" id="dash"></div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot wrap">
+  <p>All patients, prices and figures are sample data. Teeth are numbered by the FDI chart, upper arch 16 to 27. In a live build, review requests and promotional messages are worded to sit within HPCSA advertising rules, and every WhatsApp contact is stored with explicit POPIA consent. A signed patient file is stored in this page's cloud storage when it is opened in Claude, on the practice server when one is running, and otherwise only in the browser tab.</p>
+</footer>
+
+<div id="printArea" aria-hidden="true"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="js/config.js"></script>
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
